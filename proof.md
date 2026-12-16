@@ -34,7 +34,7 @@ Host: superbay.ai
   "challenge_endpoint": "https://superbay.ai/agents/code",
   "token_endpoint": "https://superbay.ai/agents/token",
   "revocation_endpoint": "https://superbay.ai/agents/revoke",
-  "apis": [{ "type": "mcp", "url": "https://superbay.ai/mcp" }]
+  "apis": [{ "type": "mcp", "url": "https://superbay.ai/mcp" }, { "type": "http", "url": "https://superbay.ai/agents", "docs": "https://superbay.ai/agents.md" }]
 }
 ```
 
@@ -123,7 +123,7 @@ A service MUST serve `https://{host}/.well-known/agent-of-record` as `applicatio
 | `challenge_endpoint` | yes | Where the agent asks for a code. |
 | `token_endpoint` | yes | Where the agent returns it. MAY be the service's existing OAuth token endpoint. |
 | `revocation_endpoint` | yes | RFC 7009 token revocation. |
-| `apis` | no | What the token opens: `[{type, url}]`, with `type` one of `mcp`, `openapi`, `a2a`. |
+| `apis` | no | What the token opens: `[{type, url, docs?}]`, with `type` one of `mcp`, `openapi`, `a2a`, `http` (an HTTP API whose `docs` page says its calls). |
 | `registry` | no | Present when the service is also a registry: see part 2. |
 | `extensions` | no | Extensions the service supports, by name. |
 

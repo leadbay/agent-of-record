@@ -47,10 +47,15 @@
             "enum": [
               "mcp",
               "openapi",
-              "a2a"
+              "a2a",
+              "http"
             ]
           },
           "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "docs": {
             "type": "string",
             "format": "uri"
           }
