@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/listing.json",
+  "title": "Listing request",
+  "type": "object",
+  "properties": {
+    "listed": {
+      "type": "boolean"
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "address"
+            ],
+            "properties": {
+              "type": {
+                "const": "email"
+              },
+              "address": {
+                "type": "string",
+                "format": "email"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "url"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "a2a",
+                  "mcp",
+                  "web"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  }
+}

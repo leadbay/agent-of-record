@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/record.json",
+  "title": "Agent of Record record",
+  "type": "object",
+  "required": [
+    "agent_of_record",
+    "id",
+    "agent",
+    "person",
+    "proof",
+    "registry",
+    "listed_since"
+  ],
+  "properties": {
+    "agent_of_record": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^(?!.*\\.[A-Za-z])[^/:@<>]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "address"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "email"
+                  },
+                  "address": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "a2a",
+                      "mcp",
+                      "web"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "same_as": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "email"
+            ]
+          },
+          {
+            "required": [
+              "address"
+            ]
+          }
+        ]
+      }
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "method",
+        "at"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "mailbox",
+            "sign_in"
+          ]
+        },
+        "domain": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "registry": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "listed_since": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

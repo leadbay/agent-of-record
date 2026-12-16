@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/discovery.json",
+  "title": "Agent of Record discovery document",
+  "type": "object",
+  "required": [
+    "agent_of_record",
+    "service",
+    "challenge_endpoint",
+    "token_endpoint",
+    "revocation_endpoint"
+  ],
+  "properties": {
+    "agent_of_record": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "service": {
+      "type": "string",
+      "minLength": 1
+    },
+    "challenge_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "token_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "revocation_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "url"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "mcp",
+              "openapi",
+              "a2a"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "required": [
+        "record_endpoint",
+        "webfinger"
+      ],
+      "properties": {
+        "record_endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "webfinger": {
+          "const": true
+        },
+        "jwks_uri": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "search": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/error.json",
+  "title": "Error",
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "enum": [
+        "invalid_request",
+        "slow_down",
+        "invalid_grant",
+        "expired_token",
+        "no_account",
+        "invalid_scope",
+        "invalid_target",
+        "unsupported_grant_type",
+        "access_denied"
+      ]
+    },
+    "error_description": {
+      "type": "string"
+    },
+    "attempts_left": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/webfinger.json",
+  "title": "WebFinger answer (JRD) with agent links",
+  "type": "object",
+  "required": [
+    "subject",
+    "links"
+  ],
+  "properties": {
+    "subject": {
+      "type": "string",
+      "pattern": "^(acct|mailto):"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "href"
+        ],
+        "properties": {
+          "rel": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string",
+            "format": "uri"
+          },
+          "titles": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

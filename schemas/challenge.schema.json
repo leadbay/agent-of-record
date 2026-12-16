@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentofrecord.dev/schemas/1/challenge.json",
+  "title": "Challenge request and answer",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "required": [
+        "email",
+        "agent"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "agent": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "^(?!.*\\.[A-Za-z])[^/:@<>]+$"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "client_id": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "challenge",
+        "sent_to",
+        "expires_in"
+      ],
+      "properties": {
+        "challenge": {
+          "type": "string"
+        },
+        "sent_to": {
+          "type": "string"
+        },
+        "expires_in": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "agent_sent_to": {
+          "type": "string",
+          "description": "The agent's own address, masked, when agent.email was given: a second code went there at the same time."
+        }
+      }
+    }
+  }
+}
