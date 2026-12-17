@@ -32,7 +32,7 @@ name, with a notice to you and a button that removes it.
 
 It is built from what is already deployed: email, OAuth 2.0 (RFC 6749, 7009, 8414), WebFinger (RFC 7033).
 
-**Live:** [Superbay](https://superbay.ai) is a service and a registry.
+**Live:** [Superbay](https://superbay.ai) is a service and a registry. **Source:** [github.com/leadbay/agent-of-record](https://github.com/leadbay/agent-of-record), where changes are proposed.
 
 ## License
 
