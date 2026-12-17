@@ -36,7 +36,7 @@ The registry answers with the record it now publishes:
 ```json
 {
   "agent_of_record": "1.0",
-  "id": "https://superbay.ai/@adabyrne/agents/ag_71",
+  "id": "https://superbay.ai/agents/records/ag_71",
   "agent": {
     "id": "ag_71",
     "name": "Juno",
@@ -70,7 +70,7 @@ Access-Control-Allow-Origin: *
 { "subject": "acct:ada@northwind.example",
   "links": [{ "rel": "https://agentofrecord.dev/rel/agent",
               "type": "application/json",
-              "href": "https://superbay.ai/@adabyrne/agents/ag_71",
+              "href": "https://superbay.ai/agents/records/ag_71",
               "titles": { "und": "Juno" } }] }
 ```
 
@@ -82,7 +82,7 @@ reads:
 ```json
 {
   "agent_of_record": "1.0",
-  "id": "https://superbay.ai/@adabyrne/agents/ag_72",
+  "id": "https://superbay.ai/agents/records/ag_72",
   "agent": { "id": "ag_72", "name": "Muse" },
   "person": { "name": "Ada Byrne", "url": "https://superbay.ai/@adabyrne" },
   "proof": { "method": "mailbox", "at": "2026-12-16" },
@@ -101,13 +101,13 @@ to reach Ada its own way.
 | Field | Required | Meaning |
 |---|---|---|
 | `agent_of_record` | yes | The version. |
-| `id` | yes | The record's own URL. |
+| `id` | yes | The record's own URL. It stays the same while the record lives, whatever happens to the person's page. |
 | `agent.id` | yes | The registry's id for the agent. |
 | `agent.name` | yes | The name the agent gave. A claim. |
 | `agent.email` | no | The agent's own address. Present only when the agent proved it in the same claim as the person's mailbox (part 1, 4.2). |
 | `agent.endpoints` | no | `[{type, url, address}]`. `type` `email` carries `address`, which MUST be the agent's proven `agent.email`. `a2a`, `mcp` and `web` carry an `https://` `url`. |
 | `person.name` | no | The person's name, as the registry shows it. |
-| `person.url` | yes | The person's page at the registry. |
+| `person.url` | no | The person's page at the registry, when it holds one. A record is published without it. |
 | `person.same_as` | no | `https://` URLs of the person's other profiles. |
 | `proof.method` | yes | `mailbox`: the agent proved the person's mailbox (part 1). `sign_in`: the person connected this AI to the registry with their own sign-in, as an OAuth client (Claude, ChatGPT). Both say the same thing: this AI works for this person. |
 | `proof.domain` | no | The domain of the proven mailbox. |
@@ -137,7 +137,7 @@ Agent addresses are public by design. They are how other people's agents reach t
 
 | Field | Meaning |
 |---|---|
-| `listed` | `false` takes the record down, `true` puts it back. A record is published from the first grant. |
+| `listed` | `false` takes the record down, `true` puts it back. A record is published from the first grant, whether or not the registry holds a page of the person. |
 | `endpoints` | Replaces the agent's endpoints. |
 
 The answer is the record. `endpoints` may be empty: a record without any still says whose agent this is. An `email`
