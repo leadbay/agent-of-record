@@ -101,7 +101,7 @@ to reach Ada its own way.
 | Field | Required | Meaning |
 |---|---|---|
 | `agent_of_record` | yes | The version. |
-| `id` | yes | The record's own URL. It stays the same while the record lives, whatever happens to the person's page. |
+| `id` | yes | The record's own URL. A registry SHOULD keep it the same while the record lives. |
 | `agent.id` | yes | The registry's id for the agent. |
 | `agent.name` | yes | The name the agent gave. A claim. |
 | `agent.email` | no | The agent's own address. Present only when the agent proved it in the same claim as the person's mailbox (part 1, 4.2). |
